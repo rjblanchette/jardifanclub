@@ -1,0 +1,68 @@
+JARDI FAN CLUB – UPLOAD INSTRUCTIONS (kreativmedia.ch)
+=====================================================
+
+What's in this folder
+  index.html        Home page (Accueil)
+  club.html         About the club (Le club)
+  actualites.html   News & events (Actualités)
+  contact.html      Contact
+  css/style.css     Styles (colours #6d5430 brown, #b9cf2d green, #f4f4f4 background)
+  js/main.js        Mobile menu + footer year
+  images/           Logo (cropped from leaves_jardifanclub-01.png) + favicon
+  docs/             PDFs for visitors to download:
+                      jardi-fan-club-flyer.pdf             (club.html, index.html)
+                      voyage-2027-programme.pdf            (actualites.html)
+                      voyage-2027-bulletin-inscription.pdf (actualites.html)
+
+All links are relative, so the site works when opened locally (double-click
+index.html) and once uploaded. No build step, no database, no PHP.
+
+Before uploading
+  - Search the pages for "[À compléter]", "[Date]", "[Nom]" etc. and replace
+    them with real text. Yellow-highlighted text = placeholder.
+  - Edit with any text editor (VS Code, Notepad++). Save as UTF-8.
+
+TEST FIRST: jardifanclub.ch/site
+  The site only uses relative links, so it works unchanged in a sub-folder.
+  The current "Site en construction" page (httpdocs/index.html) is not touched.
+
+  1. Log in to Plesk, open the jardifanclub.ch subscription, go to "Files".
+  2. Open httpdocs and create a folder named "site" (+ > Create Directory).
+  3. Open httpdocs/site, upload jardifanclub-site.zip, select it and choose
+     "Extract files". The result must be httpdocs/site/index.html,
+     httpdocs/site/css/..., httpdocs/site/images/..., httpdocs/site/js/...,
+     httpdocs/site/docs/...
+     (if Plesk puts them in httpdocs/site/jardifanclub-site/, move them up a level).
+  4. Delete the zip from the server.
+  5. Open https://jardifanclub.ch/site/ in a private window and click through
+     every page. Note the trailing slash; Plesk normally redirects /site to
+     /site/ automatically.
+
+  To update a page while testing: edit it locally, then upload just that file
+  into httpdocs/site and overwrite.
+
+GOING LIVE (later, when the content is final)
+  1. Optional backup: rename httpdocs/index.html to index-old.html.
+  2. Copy the contents of httpdocs/site (index.html, the .html pages, css/,
+     images/, js/, docs/) into httpdocs. Plesk File Manager: select them > Copy >
+     choose httpdocs. Overwrite index.html when asked.
+  3. Check https://jardifanclub.ch/ (Ctrl+F5 if the old page is cached).
+  4. Delete httpdocs/site so there aren't two copies online.
+  Email is not affected by any of this.
+
+Alternative: FTP (FileZilla)
+  Use the FTP user of the jardifanclub.ch subscription (FTP over TLS),
+  go to httpdocs/site (or httpdocs when going live), and drag in the
+  CONTENTS of this folder, not the folder itself.
+
+Adding a news item / event later
+  Open actualites.html, copy one <article class="card"> … </article> block,
+  paste it at the top of the list, change the date/title/text, re-upload
+  only actualites.html (and index.html if you also update the home page).
+
+Replacing or adding a PDF later
+  Upload the new file into docs/ (use lowercase, no spaces or accents in the
+  name, e.g. voyage-2028-programme.pdf). If you keep the same name, just
+  overwrite it: no page needs editing. With a new name, update the href="docs/..."
+  link in the page and the size shown in brackets, then re-upload that page.
+  Tip: Ctrl+F5 in the browser if the old PDF still shows (cache).
