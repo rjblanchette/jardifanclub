@@ -1,0 +1,25 @@
+# Jardi Fan Club - réglages Apache (Plesk / kreativmedia.ch)
+
+# Page d'erreur personnalisée
+ErrorDocument 404 /404.html
+
+# Ne pas publier les fichiers internes du dépôt
+<FilesMatch "^(README\.md|\.git.*)$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# Pas de listing de dossiers
+Options -Indexes
+
+# Cache navigateur pour les fichiers statiques
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 day"
+</IfModule>
